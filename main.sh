@@ -1,5 +1,26 @@
 #!/bin/bash
 
+if [ "$#" -gt 0 ]
+then
+    if [ "$#" -ne 1 ]
+    then
+        echo "Error: Exactly one argument is required."
+        exit 1
+    fi
+
+    case "$1" in
+        1|2|3|4)
+            bash "feature$1.sh"
+            exit $?
+            ;;
+        *)
+            echo "Error: Invalid argument."
+            echo "Usage: bash main.sh [1-4]"
+            exit 1
+            ;;
+    esac
+fi
+
 while true
 do
     echo "================================================"
